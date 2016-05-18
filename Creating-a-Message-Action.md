@@ -113,7 +113,7 @@ package com.manywho.services.example.actions;
 import com.manywho.sdk.api.InvokeType;
 import com.manywho.sdk.services.actions.ActionCommand;
 import com.manywho.sdk.services.actions.ActionResponse;
-import com.manywho.sdk.services.managers.EmailManager;
+import com.manywho.services.example.managers.EmailManager;
 
 import javax.inject.Inject;
 import java.time.OffsetDateTime;
