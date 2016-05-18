@@ -27,7 +27,7 @@ allowing you to be able to use it in your Flow.
 
 * **name** _(required)_ - this is used to define the name of the Action, as seen by builders in ManyWho
 * **summary** - this is used to provide a human-readable description of the Action to builders
-* **uri** _(optional?)_ - the URI that will be used to expose the action as a REST endpoint on the service **(should the service builder need to define this?)**
+* **uri** - the URI that will be used to expose the action as a REST endpoint on the service
 
 ## Interface
 
