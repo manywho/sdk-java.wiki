@@ -1,6 +1,3 @@
-Creating a Message Action
-=========================
-
 > This page is written for the upcoming **v2** of the Java SDK, and won't work with any of the **v1.*** versions
 
 A **Message Action** is a method on a Service that allows a Flow to perform a task, like "Send an Email" or "Mark as Completed".
