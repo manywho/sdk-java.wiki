@@ -1,6 +1,3 @@
-Creating a Type
-===============
-
 > This page is written for the upcoming **v2** of the Java SDK, and won't work with any of the **v1.*** versions
 
 A **Type** is an object used to send data to and from a Service that uses a predefined structure, e.g. an Account, Person or Message.
