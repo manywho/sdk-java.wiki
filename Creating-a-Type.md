@@ -7,14 +7,6 @@ A **Type** is an object used to send data to and from a Service that uses a pred
 
 The Java SDK provides a way to easily create Types in your service using annotations. Follow these instructions and you should have some Types in no time!
 
-## Interface
-
-The only interface to define a Type is `Type`, and is used for greatly simplified Type detection and generic hinting in the SDK.
-
-### Type
-
-This interface contains no methods, but each Type must implement it to be picked up by the SDK.
-
 ## Annotations
 
 There are 3 annotations in the Java SDK that you use to create a Type:
@@ -49,6 +41,14 @@ The `@Type.Property` annotation is used on fields in a class that already has th
 * **name** _(required)_ - this is used to define the name of the Property, as seen by builders in ManyWho
 * **contentType** _(required)_ - used by ManyWho to determine the kind of value this property can hold. Must be a value from the `ContentType` enum
 * **bound** _(default **true**)_ - determines whether any bindings will be automatically generated for this Property in the Service Description, so they can be used in Database Loads and Saves.
+
+## Interface
+
+The only interface to define a Type is `Type`, and is used for greatly simplified Type detection and generic hinting in the SDK.
+
+### Type
+
+This interface contains no methods, but each Type must implement it to be picked up by the SDK.
 
 ## Example
 
