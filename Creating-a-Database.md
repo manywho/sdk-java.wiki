@@ -1,6 +1,3 @@
-Creating a Database
-===================
-
 > This page is written for the upcoming **v2** of the Java SDK, and won't work with any of the **v1.*** versions
 
 A **Database** is a way for Services to handle Database actions in a managed way, using previously-defined [Types](Creating-a-Type).
