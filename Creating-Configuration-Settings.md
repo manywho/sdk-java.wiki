@@ -1,6 +1,3 @@
-Creating Configuration Settings
-===============================
-
 > This page is written for the upcoming **v2** of the Java SDK, and won't work with any of the **v1.*** versions
 
 **Configuration Settings** are the way for a Flow builder to setup a Service with a specific configuration. For example, a generic Email Service might have **SMTP Hostname** and **SMTP Port** Configuration Settings that the builder can use to tell the Service to send emails through Gmail or Office 365.
