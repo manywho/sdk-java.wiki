@@ -63,7 +63,7 @@ This interface is used to create a command to execute your previously-defined Ac
 #### Methods
 
 * **ActionResponse\<O> execute(C configuration, ServiceRequest request, I input)** - this method has three parameters:
-  * **configuration** - an instance of the Service's Configuration Settings class, populated with the appropriate values from the request
+  * **configuration** - an instance of the Service's [Configuration Settings](Creating-Configuration-Settings) class, populated with the appropriate values from the request
   * **request** - the raw ManyWho request object
   * **input** - the class containing the populated `@Action.Input` fields
   
