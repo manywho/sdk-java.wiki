@@ -3,11 +3,9 @@ Creating a Message Action
 
 > This page is written for the upcoming **v2** of the Java SDK, and won't work with any of the **v1.*** versions
 
-A **Message Action** is a method on a Service that allows a Flow to perform a task, like "Send an Email" or "Mark as
-Completed".
+A **Message Action** is a method on a Service that allows a Flow to perform a task, like "Send an Email" or "Mark as Completed".
 
-The Java SDK provides a way to easily create a Message Action in your service using annotations. Follow these
-instructions and you should have a working Message Action in no time!
+The Java SDK provides a way to easily create a Message Action in your service using annotations. Follow these instructions and you should have a working Message Action in no time!
 
 ## Annotations
 
@@ -19,33 +17,57 @@ There are 3 annotations in the Java SDK that you use to create a Message Action:
     
 ### @Action.Metadata
 
-The `@Action.Metadata` annotation is used on a class to indicate that the SDK should parse it as an Action. This means
-that when you add the Service to your Flow using the Draw Tool, this class will be added to the Service Description,
-allowing you to be able to use it in your Flow.
+The `@Action.Metadata` annotation is used on a class to indicate that the SDK should parse it as an Action. This means that when you add the Service to your Flow using the Draw Tool, this class will be added to the Service Description, allowing you to be able to use it in your Flow.
 
 #### Annotation Elements
 
 * **name** _(required)_ - this is used to define the name of the Action, as seen by builders in ManyWho
 * **summary** - this is used to provide a human-readable description of the Action to builders
-* **uri** - the URI that will be used to expose the action as a REST endpoint on the service
+* **uri** - the URI that will be used to expose the action as a REST endpoint on the service (automatically prefixed with `/actions` in the SDK)
+
+### @Action.Input
+
+The `@Action.Input` annotation is used to define the Inputs for an action, and fields annotated with it are automatically included in the Action metadata in the Service Description.
+
+#### Annotation Elements
+
+* **name** _(required)_ - this is used to define the name of the Input, as seen by builders in ManyWho
+* **contentType** _(required)_ - used by ManyWho to determine the kind of value this Input can hold. Must be a value from the `ContentType` enum
+* **required** - used to determine whether an Input is required when using an Action in a Flow
+
+### @Action.Output
+
+The `@Action.Output` annotation is used to define the Outputs for an action, and fields annotated with it are automatically included in the Action metadata in the Service Description.
+
+#### Annotation Elements
+
+* **name** _(required)_ - this is used to define the name of the Output, as seen by builders in ManyWho
+* **contentType** _(required)_ - used by ManyWho to determine the kind of value this Output can hold. Must be a value from the `ContentType` enum
+* **required** - used to determine whether an Output is required when using an Action in a Flow
 
 ## Interface
 
 The interface to define the command for an action is `ActionCommand<A, I, O>`. It has 3 generic type parameters, and defines an `execute` method to run your action and return an appropriate response.
 
-### ActionCommand\<A, I, O>
+### ActionCommand\<C, A, I, O>
 
 This interface is used to create a command to execute your previously-defined Action.
 
 #### Generic Type Parameters
 
+* **C** - this parameter must be the previously-defined [Configuration Settings](Creating-Configuration-Settings) class
 * **A** - this parameter must be the previously-defined class annotated with `@Action.Metadata`
 * **I** - this parameter must be the previously-defined class that has one or more fields annotated with `@Action.Input`
 * **O** - if any ouputs are required, this parameter must be the previously-defined class that has one or more fields annotated with `@Action.Output`, but if no outputs are required, this can be `Void`
 
 #### Methods
 
-* **ActionResponse\<O> execute(I input)** - this method has one parameter which is the class containing the required `@Action.Input` fields. It should then perform the required message logic, and return an `ActionResponse` object with the generic type of the desired output class, along with the appropriate `InvokeType`.
+* **ActionResponse\<O> execute(C configuration, ServiceRequest request, I input)** - this method has three parameters:
+  * **configuration** - an instance of the Service's Configuration Settings class, populated with the appropriate values from the request
+  * **request** - the raw ManyWho request object
+  * **input** - the class containing the populated `@Action.Input` fields
+  
+The method should then perform the required message logic, and return an `ActionResponse` object with the generic type of the desired output class, along with the appropriate `InvokeType`.
 
 ## Example
 
@@ -111,14 +133,18 @@ This is the class that actually runs the Action, given the incoming Inputs, and 
 package com.manywho.services.example.actions;
 
 import com.manywho.sdk.api.InvokeType;
+import com.manywho.sdk.api.run.elements.config.ServiceRequest;
 import com.manywho.sdk.services.actions.ActionCommand;
 import com.manywho.sdk.services.actions.ActionResponse;
+import com.manywho.services.example.ServiceConfiguration;
+import com.manywho.services.example.actions.SendAnEmail.Input;
+import com.manywho.services.example.actions.SendAnEmail.Output;
 import com.manywho.services.example.managers.EmailManager;
 
 import javax.inject.Inject;
 import java.time.OffsetDateTime;
 
-public class SendAnEmailCommand implements ActionCommand<SendAnEmail, SendAnEmail.Input, SendAnEmail.Output> {
+public class SendAnEmailCommand implements ActionCommand<ServiceConfiguration, SendAnEmail, SendAnEmail.Input, SendAnEmail.Output> {
     private final EmailManager emailManager;
 
     @Inject
@@ -127,12 +153,12 @@ public class SendAnEmailCommand implements ActionCommand<SendAnEmail, SendAnEmai
     }
 
     @Override
-    public ActionResponse<SendAnEmail.Output> execute(SendAnEmail.Input input) {
+    public ActionResponse<Output> execute(ServiceConfiguration configuration, ServiceRequest request, Input input) {
         // Do whatever logic is necessary to send the email here
-        OffsetDateTime sentAt = emailManager.sendEmail(input.getTo(), input.getSubject(), input.getMessage());
+        OffsetDateTime sentAt = emailManager.sendEmail(configuration, input.getTo(), input.getSubject(), input.getMessage());
 
         // Create the outputs
-        SendAnEmail.Output output = new SendAnEmail.Output(sentAt);
+        Output output = new Output(sentAt);
 
         // Return the action response, telling the Flow to go forward
         return new ActionResponse<>(output, InvokeType.Forward);
