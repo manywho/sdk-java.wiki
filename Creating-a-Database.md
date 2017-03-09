@@ -14,8 +14,8 @@ This interface should be used if your Service contains statically-defined Types 
 
 #### Generic Type Parameters
 
-* **C** - this parameter must be the previously-defined [Configuration Settings](Creating-Configuration-Settings) class
-* **T** - this parameter must be the previously-defined [Type](Creating-a-Type)
+* `C` - this parameter must be the previously-defined [Configuration Settings](Creating-Configuration-Settings) class
+* `T` - this parameter must be the previously-defined [Type](Creating-a-Type)
 
 #### Methods
 
@@ -57,7 +57,7 @@ This interface should be used if your Service contains dynamically-defined Types
 
 #### Generic Type Parameters
 
-* **C** - this parameter must be the previously-defined [Configuration Settings](Creating-Configuration-Settings) class
+* `C` - this parameter must be the previously-defined [Configuration Settings](Creating-Configuration-Settings) class
 
 #### Methods
 
