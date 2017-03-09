@@ -21,33 +21,33 @@ This interface should be used if your Service contains statically-defined Types 
 
 All methods have `C configuration` as their first parameter, which is an instance of the Service's [Configuration Settings](Creating-Configuration-Settings) class, populated with the appropriate values from the request.
 
-* **T create(C configuration, T object)**:
-	- **object** - the object to be created/saved by the Service
+* `T create(C configuration, T object)`:
+	- `object` - the object to be created/saved by the Service
 	
 This method will take the object passed in, assign an ID to it, save it in the appropriate store then return the object again (with the created ID).
 
-* **List\<T> create(C configuration, List\<T> objects)**:
-	- **objects** - a list of objects to be created/saved by the Service
+* `List<T> create(C configuration, List<T> objects)`:
+	- `objects` - a list of objects to be created/saved by the Service
 	
 This method will take a list of objects passed in, assign IDs to each item, save them in the appropriate store then return the list of objects again (with the created IDs).
 
-* **void delete(C configuration, T object)**:
-	- **object** - the object to be deleted by the Service
+* `void delete(C configuration, T object)`:
+	- `object` - the object to be deleted by the Service
 	
 This method will take the passed in object and delete it from the appropriate store.
 
-* **void delete(C configuration, List\<T> objects)**:
-	- **objects** - the list of objects to be deleted by the Service
+* `void delete(C configuration, List<T> objects)`:
+	- `objects` - the list of objects to be deleted by the Service
 
 This method will take the passed in objects and delete them from the appropriate store.
 
-* **T update(C configuration, T object)**:
-	- **object** - the object to be updated/saved by the Service
+* `T update(C configuration, T object)`:
+	- `object` - the object to be updated/saved by the Service
 	
 This method will take the object passed in, update the existing record in the appropriate store, then return the updated object again.
 
-* **List\<T> update(C configuration, List\<T> objects)**:
-	- **objects** - the list of objects to be updated/saved by the Service
+* `List<T> update(C configuration, List<T> objects)`:
+	- `objects` - the list of objects to be updated/saved by the Service
 	
 This method will take the list of objects passed in, update the existing records in the appropriate store, then return the updated list of objects again.
 
