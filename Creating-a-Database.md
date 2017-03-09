@@ -63,33 +63,33 @@ This interface should be used if your Service contains dynamically-defined Types
 
 All methods have `C configuration` as their first parameter, which is an instance of the Service's [Configuration Settings](Creating-Configuration-Settings) class, populated with the appropriate values from the request.
 
-* **MObject create(C configuration, MObject object)**:
-	- **object** - the object to be created/saved by the Service
+* `MObject create(C configuration, MObject object)`:
+	- `object` - the object to be created/saved by the Service
 	
 This method will take the object passed in, assign an External ID to it, extract the Properties, save them in the appropriate store then return the object again (with the created External ID).
 
-* **List\<MObject> create(C configuration, List\<MObject> objects)**:
-	- **objects** - a list of objects to be created/saved by the Service
+* `List<MObject> create(C configuration, List<MObject> objects)`:
+	- `objects` - a list of objects to be created/saved by the Service
 	
 This method will take a list of objects passed in, assign External IDs to each item, extract the Properties, save them in the appropriate store then return the list of objects again (with the created External IDs).
 
-* **void delete(C configuration, MObject object)**:
-	- **object** - the object to be deleted by the Service
+* `void delete(C configuration, MObject object)`:
+	- `object` - the object to be deleted by the Service
 	
 This method will take the passed in object and delete it from the appropriate store.
 
-* **void delete(C configuration, List\<MObject> objects)**:
-	- **objects** - the list of objects to be deleted by the Service
+* `void delete(C configuration, List<MObject> objects)`:
+	- `objects` - the list of objects to be deleted by the Service
 
 This method will take the passed in objects and delete them from the appropriate store.
 
-* **MObject update(C configuration, MObject object)**:
-	- **object** - the object to be updated/saved by the Service
+* `MObject update(C configuration, MObject object)`:
+	- `object` - the object to be updated/saved by the Service
 	
 This method will take the object passed in, update the existing record in the appropriate store, then return the updated object again.
 
-* **List\<MObject> update(C configuration, List\<MObject> objects)**:
-	- **objects** - the list of objects to be updated/saved by the Service
+* `List<MObject> update(C configuration, List<MObject> objects)`:
+	- `objects` - the list of objects to be updated/saved by the Service
 	
 This method will take the list of objects passed in, update the existing records in the appropriate store, then return the updated list of objects again.
 
