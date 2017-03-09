@@ -123,7 +123,9 @@ public class PersonDatabase implements Database<ServiceConfiguration, Person> {
 
     @Override
     public List<Person> create(ServiceConfiguration configuration, List<Person> objects) {
-        return objects.stream().map(object -> create(configuration, object)).collect(Collectors.toList());
+        return objects.stream()
+                      .map(object -> create(configuration, object))
+                      .collect(Collectors.toList());
     }
 
     @Override
@@ -153,7 +155,9 @@ public class PersonDatabase implements Database<ServiceConfiguration, Person> {
 
     @Override
     public List<Person> update(ServiceConfiguration configuration, List<Person> people) {
-        return people.stream().map(person -> update(configuration, person)).collect(Collectors.toList());
+        return people.stream()
+                     .map(person -> update(configuration, person))
+                     .collect(Collectors.toList());
     }
 }
 ````
